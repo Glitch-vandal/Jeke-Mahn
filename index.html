@@ -1,176 +1,525 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JEKEMAHN — Drop 01 Lookbook</title>
-  <script src="https://tailwindcss.com"></script>
-  <link rel="preconnect" href="https://googleapis.com" />
-  <link rel="preconnect" href="https://gstatic.com" crossorigin />
-  <link href="https://googleapis.com" rel="stylesheet" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4f0">
+  <meta name="description" content="Shop JEKEMAHN — independent Johannesburg streetwear. Everyday pieces, made to stand out.">
+  <link rel="icon" href="data:,">
+  <title>JEKEMAHN — Made to stand out</title>
   <style>
-    body { font-family: 'Inter', sans-serif; background-color: #FAFAFA; color: #111111; }
-    h1, h2, h3, .display-font { font-family: 'Space Grotesk', sans-serif; }
+    :root {
+      color-scheme: light;
+      --paper: #f5f4f0;
+      --ink: #171717;
+      --muted: #74736f;
+      --line: #deddd7;
+      --purple: #6543dc;
+      --lime: #d7ff63;
+      --white: #fff;
+      --gutter: clamp(20px, 5vw, 72px);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    body.cart-open { overflow: hidden; }
+    button, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(1440px, 100%); margin-inline: auto; padding-inline: var(--gutter); }
+    .announcement {
+      display: flex; justify-content: center; gap: 12px; align-items: center;
+      min-height: 34px; padding: 7px 16px; background: var(--lime);
+      font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase;
+    }
+    .announcement span { opacity: .48; }
+    .site-header {
+      position: sticky; top: 0; z-index: 10; background: rgb(245 244 240 / 92%);
+      border-bottom: 1px solid var(--line); backdrop-filter: blur(14px);
+    }
+    .nav { min-height: 76px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+    .brand { justify-self: start; font-size: 21px; line-height: 1; font-weight: 950; letter-spacing: -.08em; }
+    .brand span { color: var(--purple); }
+    .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 42px); }
+    .nav-links a, .cart-trigger {
+      font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    }
+    .nav-links a { transition: color .2s; }
+    .nav-links a:hover { color: var(--purple); }
+    .cart-trigger {
+      justify-self: end; display: inline-flex; gap: 9px; align-items: center;
+      padding: 10px 0 10px 10px; border: 0; background: none; cursor: pointer;
+    }
+    .cart-count {
+      display: grid; width: 22px; height: 22px; place-items: center;
+      border-radius: 50%; background: var(--ink); color: var(--white); font-size: 10px;
+    }
+    .hero { padding-block: clamp(46px, 8vw, 112px) clamp(58px, 8vw, 104px); }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: clamp(32px, 7vw, 110px); }
+    .eyebrow {
+      display: flex; align-items: center; gap: 9px; margin: 0 0 21px;
+      font-size: 10px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase;
+    }
+    .eyebrow::before { width: 20px; height: 2px; content: ""; background: var(--purple); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 700px; margin-bottom: 23px; font-size: clamp(54px, 9.2vw, 132px);
+      font-weight: 950; letter-spacing: -.095em; line-height: .82; text-transform: uppercase;
+    }
+    h1 .accent { color: var(--purple); }
+    .hero-copy { max-width: 400px; margin-bottom: 28px; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    .button {
+      min-height: 48px; display: inline-flex; justify-content: center; align-items: center;
+      gap: 12px; padding: 0 21px; border: 1px solid var(--ink); background: var(--ink);
+      color: var(--white); font-size: 10px; font-weight: 800; letter-spacing: .13em;
+      text-transform: uppercase; cursor: pointer; transition: background .2s, color .2s, transform .2s;
+    }
+    .button:hover { transform: translateY(-2px); background: var(--purple); border-color: var(--purple); }
+    .button svg { width: 15px; height: 15px; }
+    .hero-image { position: relative; min-height: 360px; aspect-ratio: 1 / .94; background: #e6e2d9; overflow: hidden; }
+    .hero-image img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: center 44%; }
+    .hero-stamp {
+      position: absolute; right: 18px; bottom: 18px; display: grid; place-items: center;
+      width: 91px; height: 91px; border-radius: 50%; background: var(--lime);
+      text-align: center; font-size: 9px; font-weight: 900; line-height: 1.3;
+      letter-spacing: .08em; text-transform: uppercase; transform: rotate(9deg);
+    }
+    .hero-caption { position: absolute; top: 16px; left: 16px; padding: 9px 11px; background: var(--paper); font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .ticker { overflow: hidden; border-block: 1px solid var(--line); }
+    .ticker-inner {
+      display: flex; justify-content: space-around; gap: 32px; padding: 18px 0;
+      white-space: nowrap; font-size: 10px; font-weight: 850; letter-spacing: .17em; text-transform: uppercase;
+    }
+    .ticker-inner span:nth-child(2n) { color: var(--purple); }
+    .shop { padding-block: clamp(60px, 9vw, 112px); }
+    .section-top { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 30px; }
+    .section-kicker { margin-bottom: 10px; color: var(--purple); font-size: 10px; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; }
+    h2 { margin-bottom: 0; font-size: clamp(38px, 6vw, 76px); font-weight: 950; letter-spacing: -.075em; line-height: .95; text-transform: uppercase; }
+    .section-note { max-width: 245px; margin-bottom: 2px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .filter {
+      padding: 10px 14px; border: 1px solid var(--line); background: transparent;
+      font-size: 9px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; cursor: pointer;
+    }
+    .filter:hover, .filter[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--white); }
+    .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .product-card { min-width: 0; }
+    .product-photo { position: relative; aspect-ratio: 4 / 4.7; overflow: hidden; background: #e8e5de; }
+    .product-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+    .product-card:hover .product-photo img { transform: scale(1.035); }
+    .product-tag {
+      position: absolute; top: 12px; left: 12px; padding: 8px 10px;
+      background: var(--paper); font-size: 9px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase;
+    }
+    .product-info { padding-top: 14px; }
+    .product-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .product-heading h3 { margin: 0; font-size: clamp(14px, 1.5vw, 18px); font-weight: 850; letter-spacing: -.04em; text-transform: uppercase; }
+    .price { flex: 0 0 auto; font-size: 14px; font-weight: 850; }
+    .product-desc { margin: 8px 0 13px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .product-actions { display: flex; gap: 8px; }
+    .size-select {
+      width: 76px; min-height: 42px; padding: 0 8px; border: 1px solid var(--line);
+      border-radius: 0; background: transparent; font-size: 10px; font-weight: 700;
+    }
+    .add-button { flex: 1; min-height: 42px; padding-inline: 8px; font-size: 9px; }
+    .manifesto { padding-block: clamp(55px, 8vw, 100px); background: var(--lime); }
+    .manifesto-inner { display: flex; justify-content: space-between; align-items: end; gap: 32px; }
+    .manifesto h2 { max-width: 800px; }
+    .manifesto-note { max-width: 230px; margin: 0 0 5px; font-size: 12px; line-height: 1.7; }
+    .footer { padding-block: 28px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-brand { font-size: 16px; }
+    .footer-copy, .footer-location { margin: 0; color: var(--muted); font-size: 9px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    .overlay {
+      position: fixed; inset: 0; z-index: 20; background: rgb(0 0 0 / 45%);
+      opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s;
+    }
+    .overlay.open { opacity: 1; visibility: visible; }
+    .cart-panel {
+      position: fixed; z-index: 21; inset: 0 0 0 auto; display: flex; flex-direction: column;
+      width: min(440px, 100%); padding: 24px; background: var(--paper);
+      transform: translateX(100%); transition: transform .3s ease;
+    }
+    .cart-panel.open { transform: translateX(0); }
+    .cart-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .cart-head h2 { font-size: 26px; letter-spacing: -.06em; }
+    .icon-button { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid var(--line); background: transparent; cursor: pointer; }
+    .icon-button svg { width: 17px; height: 17px; }
+    .cart-items { flex: 1; overflow: auto; padding-block: 10px; }
+    .empty-cart { padding-block: 38px; color: var(--muted); text-align: center; font-size: 13px; line-height: 1.6; }
+    .cart-item { display: grid; grid-template-columns: 70px 1fr auto; gap: 13px; padding-block: 14px; border-bottom: 1px solid var(--line); }
+    .cart-item img { width: 70px; height: 86px; object-fit: cover; background: #e8e5de; }
+    .cart-item h3 { margin: 2px 0 5px; font-size: 12px; font-weight: 850; text-transform: uppercase; }
+    .cart-item p { margin-bottom: 9px; color: var(--muted); font-size: 10px; }
+    .quantity { display: inline-flex; align-items: center; gap: 10px; }
+    .quantity button, .remove-item { padding: 2px; border: 0; background: transparent; cursor: pointer; }
+    .quantity button { font-size: 16px; }
+    .quantity span { font-size: 10px; }
+    .remove-item { align-self: start; color: var(--muted); font-size: 10px; text-decoration: underline; }
+    .cart-bottom { padding-top: 17px; border-top: 1px solid var(--line); }
+    .subtotal { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; font-weight: 850; }
+    .cart-disclaimer { margin: 0 0 16px; color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .checkout-button { width: 100%; }
+    .cart-status { min-height: 17px; margin: 9px 0 0; color: var(--purple); font-size: 10px; line-height: 1.5; }
+    .toast {
+      position: fixed; right: 20px; bottom: 20px; z-index: 30; padding: 13px 17px;
+      background: var(--ink); color: var(--white); font-size: 11px; font-weight: 750;
+      opacity: 0; transform: translateY(8px); pointer-events: none; transition: .2s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    :focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+
+    @media (max-width: 760px) {
+      .nav { min-height: 64px; grid-template-columns: 1fr auto; }
+      .nav-links { grid-column: 1 / -1; grid-row: 2; justify-content: center; gap: 28px; padding: 0 0 14px; }
+      .cart-trigger { grid-column: 2; grid-row: 1; }
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hero-copy { font-size: 14px; }
+      .hero-image { width: min(100%, 560px); margin-inline: auto; aspect-ratio: 1 / .82; }
+      .section-top { align-items: start; flex-direction: column; }
+      .section-note { max-width: 360px; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
+      .product-card:last-child { grid-column: span 2; width: calc(50% - 6px); }
+      .product-heading { align-items: start; flex-direction: column; gap: 4px; }
+      .product-heading h3 { font-size: 14px; }
+      .manifesto-inner { align-items: start; flex-direction: column; }
+      .footer-inner { align-items: start; flex-wrap: wrap; }
+    }
+    @media (max-width: 420px) {
+      .announcement { font-size: 8px; }
+      .nav-links { gap: 18px; }
+      .nav-links a, .cart-trigger { font-size: 9px; }
+      h1 { font-size: clamp(51px, 15vw, 68px); }
+      .product-grid { gap: 24px 10px; }
+      .size-select { width: 67px; }
+      .add-button { font-size: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
   </style>
 </head>
-<body class="antialiased selection:bg-black selection:text-white">
+<body>
+  <div class="announcement">Drop 01 is here <span>✳</span> Johannesburg, South Africa</div>
 
-  <!-- Minimal Sticky Header -->
-  <header class="sticky top-0 z-40 bg-[#FAFAFA]/90 backdrop-blur-md border-b border-neutral-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="index.html" class="display-font text-xl font-bold tracking-tight uppercase">JEKEMAHN</a>
-      <nav class="flex items-center gap-6 text-xs font-medium uppercase tracking-widest">
-        <a href="index.html" class="text-neutral-500 hover:text-black transition">Shop Drop</a>
-        <a href="lookbook.html" class="text-black underline underline-offset-4">Lookbook 01</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="JEKEMAHN home">JEKE<span>—</span>MAHN</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#shop">Shop the drop</a>
+        <a href="#story">Our story</a>
       </nav>
+      <button class="cart-trigger" id="open-cart" type="button" aria-label="Open shopping bag, 0 items">
+        Bag <span class="cart-count" id="cart-count">0</span>
+      </button>
     </div>
   </header>
 
-  <!-- Editorial Hero -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-12 border-b border-neutral-200">
-    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-blue-700 mb-3">Archive // Drop 01 Visual Index</p>
-    <h1 class="text-4xl sm:text-6xl font-bold uppercase tracking-tight leading-[0.95] max-w-3xl">
-      Built from nothing, Destined for greatness.
-    </h1>
-    <p class="mt-4 text-sm sm:text-base text-neutral-600 max-w-xl">
-      Different by nature, solid by choice, Kool by default. Explore the debut JEKEMAHN capsule—engineered for everyday rotation.
-    </p>
-  </section>
-
-  <!-- Look 01: Ribbed Beanies -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-b border-neutral-200">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-      <div class="md:col-span-7 overflow-hidden rounded-xl bg-neutral-100 border border-neutral-200">
-        <img src="assets/images/beanie-stack.jpg" alt="JEKEMAHN Ribbed Knit Beanies in 4 Colorways" class="w-full h-[460px] object-cover hover:scale-[1.02] transition duration-500" />
-      </div>
-      <div class="md:col-span-5 space-y-4">
-        <span class="inline-block text-[11px] font-semibold uppercase tracking-widest px-2.5 py-1 bg-neutral-900 text-white rounded">Look 01</span>
-        <h2 class="text-3xl font-bold uppercase tracking-tight">Heavy Ribbed Knit Beanie</h2>
-        <p class="text-xl font-semibold">R110</p>
-        <p class="text-sm text-neutral-600 leading-relaxed">
-          Dense fisherman-rib knit finished with a high-contrast woven JEKEMAHN label. Available in Midnight Black, Taupe Sand, Heather Grey, and Espresso Brown.
-        </p>
-        <div class="pt-2">
-          <a href="index.html#shop" class="inline-flex items-center justify-center px-6 py-3 bg-black text-white text-xs font-semibold uppercase tracking-widest rounded-lg hover:bg-blue-700 transition">
-            Shop Beanies — R110
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Independent streetwear · Johannesburg</p>
+          <h1 id="hero-title">Made to<br><span class="accent">stand out.</span></h1>
+          <p class="hero-copy">Different by nature. Solid by choice. Meet the first JEKEMAHN drop: everyday pieces with a little more personality.</p>
+          <a class="button" href="#shop">Shop the drop
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </div>
+        <div class="hero-image">
+          <img src="IMG-20261213-WA0009.jpg" alt="Black JEKEMAHN T-shirt with a bold purple graphic">
+          <span class="hero-caption">The first drop / 001</span>
+          <span class="hero-stamp">Good things<br>take guts<br>✳</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="Brand motto">
+      <div class="wrap ticker-inner">
+        <span>Built from nothing</span><span>✳</span><span>Destined for greatness</span><span>✳</span><span>Kool by default</span>
       </div>
     </div>
-  </section>
 
-  <!-- Look 02: Graphic Tees -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-b border-neutral-200">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
-      <div>
-        <span class="inline-block text-[11px] font-semibold uppercase tracking-widest px-2.5 py-1 bg-violet-700 text-white rounded mb-2">Look 02</span>
-        <h2 class="text-3xl font-bold uppercase tracking-tight">Oversized Statement Tees</h2>
+    <section class="shop wrap" id="shop" aria-labelledby="shop-title">
+      <div class="section-top">
+        <div>
+          <p class="section-kicker">01 / The collection</p>
+          <h2 id="shop-title">The first<br>drop.</h2>
+        </div>
+        <p class="section-note">A tight edit of everyday essentials. Pick your piece, add it to your bag, and make it yours.</p>
       </div>
-      <p class="text-lg font-semibold">All Tees — R140</p>
+
+      <div class="filters" role="group" aria-label="Filter products">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">Everything</button>
+        <button class="filter" type="button" data-filter="headwear" aria-pressed="false">Headwear</button>
+        <button class="filter" type="button" data-filter="tops" aria-pressed="false">Tops</button>
+        <button class="filter" type="button" data-filter="bottoms" aria-pressed="false">Bottoms</button>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card" data-category="headwear" data-product="beanie">
+          <div class="product-photo">
+            <img src="IMG-20261213-WA0016.jpg" alt="Stack of JEKEMAHN ribbed knit beanies in four neutral colours" loading="lazy">
+            <span class="product-tag">01 / Headwear</span>
+          </div>
+          <div class="product-info">
+            <div class="product-heading"><h3>Ribbed knit beanie</h3><span class="price">R110</span></div>
+            <p class="product-desc">Soft, substantial rib knit. Finished with our signature woven label.</p>
+            <div class="product-actions">
+              <select class="size-select" aria-label="Beanie size"><option value="One size">One size</option></select>
+              <button class="button add-button" type="button" data-add="beanie">Add to bag <span aria-hidden="true">+</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="tops" data-product="tee">
+          <div class="product-photo">
+            <img src="IMG-20261213-WA0009.jpg" alt="Black oversized JEKEMAHN graphic T-shirt" loading="lazy">
+            <span class="product-tag">02 / Tops</span>
+          </div>
+          <div class="product-info">
+            <div class="product-heading"><h3>Graphic oversized tee</h3><span class="price">R140</span></div>
+            <p class="product-desc">Relaxed fit with a bold JEKEMAHN back print. Made for repeat wear.</p>
+            <div class="product-actions">
+              <select class="size-select" aria-label="T-shirt size">
+                <option value="S">Size S</option><option value="M" selected>Size M</option><option value="L">Size L</option><option value="XL">Size XL</option>
+              </select>
+              <button class="button add-button" type="button" data-add="tee">Add to bag <span aria-hidden="true">+</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="bottoms" data-product="jotts">
+          <div class="product-photo">
+            <img src="IMG-20261213-WA0015.jpg" alt="Black JEKEMAHN drawstring shorts with a chrome logo" loading="lazy">
+            <span class="product-tag">03 / Bottoms</span>
+          </div>
+          <div class="product-info">
+            <div class="product-heading"><h3>Chrome drip jotts</h3><span class="price">R160</span></div>
+            <p class="product-desc">Easy, relaxed shorts with a drawstring waist and statement finish.</p>
+            <div class="product-actions">
+              <select class="size-select" aria-label="Jotts size">
+                <option value="28">Size 28</option><option value="30">Size 30</option><option value="32" selected>Size 32</option><option value="34">Size 34</option><option value="36">Size 36</option>
+              </select>
+              <button class="button add-button" type="button" data-add="jotts">Add to bag <span aria-hidden="true">+</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="manifesto" id="story" aria-labelledby="story-title">
+      <div class="wrap manifesto-inner">
+        <div>
+          <p class="section-kicker">02 / The JEKEMAHN code</p>
+          <h2 id="story-title">Built from nothing.<br>Destined for greatness.</h2>
+        </div>
+        <p class="manifesto-note">We wear our story with pride. JEKEMAHN is for the ones who back themselves, make their own lane, and stay true to who they are.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand footer-brand" href="#" aria-label="JEKEMAHN home">JEKE<span>—</span>MAHN</a>
+      <p class="footer-copy">© <span id="year"></span> JEKEMAHN. All good things reserved.</p>
+      <p class="footer-location">Made with heart · Johannesburg, SA</p>
     </div>
+  </footer>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div class="group bg-white border border-neutral-200 rounded-xl overflow-hidden">
-        <img src="assets/images/tee-bubble-white.jpg" alt="White Bubble Puff Tee" loading="lazy" class="w-full aspect-square object-cover group-hover:scale-[1.02] transition duration-500" />
-        <div class="p-4 flex items-center justify-between">
-          <div>
-            <h3 class="font-bold text-sm uppercase">Bubble Puff — White</h3>
-            <p class="text-xs text-neutral-500">Sage & Cream Back Print</p>
-          </div>
-          <span class="text-sm font-semibold">R140</span>
-        </div>
-      </div>
-
-      <div class="group bg-white border border-neutral-200 rounded-xl overflow-hidden">
-        <img src="assets/images/tee-bubble-black-purp.jpg" alt="Black Purple Smiley Tee" loading="lazy" class="w-full aspect-square object-cover group-hover:scale-[1.02] transition duration-500" />
-        <div class="p-4 flex items-center justify-between">
-          <div>
-            <h3 class="font-bold text-sm uppercase">Kool Kid Smiley — Black</h3>
-            <p class="text-xs text-neutral-500">Acid Violet Puff Print</p>
-          </div>
-          <span class="text-sm font-semibold">R140</span>
-        </div>
-      </div>
-
-      <div class="group bg-white border border-neutral-200 rounded-xl overflow-hidden">
-        <img src="assets/images/tee-bubble-blue.jpg" alt="Royal Blue Smiley Tee" loading="lazy" class="w-full aspect-square object-cover group-hover:scale-[1.02] transition duration-500" />
-        <div class="p-4 flex items-center justify-between">
-          <div>
-            <h3 class="font-bold text-sm uppercase">Kool Kid Smiley — Cobalt</h3>
-            <p class="text-xs text-neutral-500">Royal Blue / Violet Print</p>
-          </div>
-          <span class="text-sm font-semibold">R140</span>
-        </div>
-      </div>
-
-      <div class="group bg-white border border-neutral-200 rounded-xl overflow-hidden">
-        <img src="assets/images/tee-bubble-black-wht.jpg" alt="Washed Black White Smiley Tee" loading="lazy" class="w-full aspect-square object-cover group-hover:scale-[1.02] transition duration-500" />
-        <div class="p-4 flex items-center justify-between">
-          <div>
-            <h3 class="font-bold text-sm uppercase">Kool Kid Mono — Black</h3>
-            <p class="text-xs text-neutral-500">Crisp White Puff Print</p>
-          </div>
-          <span class="text-sm font-semibold">R140</span>
-        </div>
-      </div>
-
-      <div class="group bg-white border border-neutral-200 rounded-xl overflow-hidden">
-        <img src="assets/images/tee-oval-white.jpg" alt="White Oval Emblem Tee" loading="lazy" class="w-full aspect-square object-cover group-hover:scale-[1.02] transition duration-500" />
-        <div class="p-4 flex items-center justify-between">
-          <div>
-            <h3 class="font-bold text-sm uppercase">Star Orbit — White</h3>
-            <p class="text-xs text-neutral-500">Front Crest + Back Emblem</p>
-          </div>
-          <span class="text-sm font-semibold">R140</span>
-        </div>
-      </div>
-
-      <div class="group bg-white border border-neutral-200 rounded-xl overflow-hidden">
-        <img src="assets/images/tee-oval-black.jpg" alt="Black Oval Emblem Tee" loading="lazy" class="w-full aspect-square object-cover group-hover:scale-[1.02] transition duration-500" />
-        <div class="p-4 flex items-center justify-between">
-          <div>
-            <h3 class="font-bold text-sm uppercase">Star Orbit — Black</h3>
-            <p class="text-xs text-neutral-500">Front Crest + Back Emblem</p>
-          </div>
-          <span class="text-sm font-semibold">R140</span>
-        </div>
-      </div>
+  <div class="overlay" id="cart-overlay"></div>
+  <aside class="cart-panel" id="cart-panel" aria-label="Shopping bag" aria-hidden="true">
+    <div class="cart-head">
+      <h2>Your bag <span id="cart-title-count">(0)</span></h2>
+      <button class="icon-button" id="close-cart" type="button" aria-label="Close shopping bag">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
     </div>
-  </section>
-
-  <!-- Look 03: Chrome Drip Jotts -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
-      <div>
-        <span class="inline-block text-[11px] font-semibold uppercase tracking-widest px-2.5 py-1 bg-red-600 text-white rounded mb-2">Look 03</span>
-        <h2 class="text-3xl font-bold uppercase tracking-tight">Chrome Drip & Motto Jotts</h2>
-      </div>
-      <p class="text-lg font-semibold">All Jotts — R160</p>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-bottom">
+      <div class="subtotal"><span>Subtotal</span><span id="cart-subtotal">R0</span></div>
+      <p class="cart-disclaimer">Delivery costs and final availability are confirmed when your order is arranged.</p>
+      <button class="button checkout-button" id="checkout" type="button">Arrange your order</button>
+      <p class="cart-status" id="cart-status" role="status" aria-live="polite"></p>
     </div>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-      <div class="bg-white border border-neutral-200 rounded-xl overflow-hidden">
-        <img src="assets/images/jotts-black-drip.jpg" alt="Black Chrome Drip Jotts" loading="lazy" class="w-full h-[420px] object-cover hover:scale-[1.02] transition duration-500" />
-        <div class="p-5 flex items-center justify-between">
-          <div>
-            <h3 class="font-bold text-base uppercase">Chrome Drip Jotts — Jet Black</h3>
-            <p class="text-xs text-neutral-500">Heavyweight Fleece · Drawstring Waist</p>
-          </div>
-          <a href="index.html#shop" class="px-4 py-2 bg-black text-white text-xs font-semibold uppercase tracking-wider rounded-lg hover:bg-red-600 transition">R160</a>
-        </div>
-      </div>
+  <script>
+    // Add the shop's WhatsApp number in international format without the + to enable checkout.
+    const WHATSAPP_NUMBER = "";
+    const products = {
+      beanie: { name: "Ribbed knit beanie", price: 110, image: "IMG-20261213-WA0016.jpg" },
+      tee: { name: "Graphic oversized tee", price: 140, image: "IMG-20261213-WA0009.jpg" },
+      jotts: { name: "Chrome drip jotts", price: 160, image: "IMG-20261213-WA0015.jpg" }
+    };
+    const storageKey = "jekemahn-cart";
+    const cartPanel = document.getElementById("cart-panel");
+    const cartOverlay = document.getElementById("cart-overlay");
+    const cartItems = document.getElementById("cart-items");
+    const cartStatus = document.getElementById("cart-status");
+    const toast = document.getElementById("toast");
+    let cart = loadCart();
+    let toastTimer;
 
-      <div class="bg-white border border-neutral-200 rounded-xl overflow-hidden">
-        <img src="assets/images/jotts-grey-peach.jpg" alt="Stone Grey Motto and Peach Drip Jotts" loading="lazy" class="w-full h-[420px] object-cover hover:scale-[1.02] transition duration-500" />
-        <div class="p-5 flex items-center justify-between">
-          <div>
-            <h3 class="font-bold text-base uppercase">Motto Bear (Grey) & Drip (Peach)</h3>
-            <p class="text-xs text-neutral-500">"Built From Nothing, Destined For Greatness"</p>
-          </div>
-          <a href="index.html#shop" class="px-4 py-2 bg-black text-white text-xs font-semibold uppercase tracking-wider rounded-lg hover:bg-red-600 transition">R160</a>
-        </div>
-      </div>
-    </div>
-  </section>
+    function loadCart() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        return Array.isArray(saved) ? saved.filter(item =>
+          item && products[item.id] && typeof item.size === "string" &&
+          Number.isInteger(item.quantity) && item.quantity > 0
+        ) : [];
+      } catch {
+        return [];
+      }
+    }
 
-  <!-- Minimal Footer -->
+    function saveCart() {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(cart));
+      } catch {
+        cartStatus.textContent = "Your browser couldn't save the bag. Your current items are still shown.";
+      }
+    }
+
+    function formatPrice(amount) {
+      return `R${amount.toLocaleString("en-ZA")}`;
+    }
+
+    function renderCart() {
+      const count = cart.reduce((total, item) => total + item.quantity, 0);
+      const subtotal = cart.reduce((total, item) => total + products[item.id].price * item.quantity, 0);
+      document.getElementById("cart-count").textContent = count;
+      document.getElementById("cart-title-count").textContent = `(${count})`;
+      document.getElementById("open-cart").setAttribute("aria-label", `Open shopping bag, ${count} ${count === 1 ? "item" : "items"}`);
+      document.getElementById("cart-subtotal").textContent = formatPrice(subtotal);
+      cartItems.replaceChildren();
+
+      if (cart.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "empty-cart";
+        empty.textContent = "Your bag is looking a little light. Find something you love in the first drop.";
+        cartItems.append(empty);
+        return;
+      }
+
+      cart.forEach(item => {
+        const product = products[item.id];
+        const row = document.createElement("article");
+        row.className = "cart-item";
+        const image = document.createElement("img");
+        image.src = product.image;
+        image.alt = "";
+        const detail = document.createElement("div");
+        const title = document.createElement("h3");
+        title.textContent = product.name;
+        const size = document.createElement("p");
+        size.textContent = `Size: ${item.size} · ${formatPrice(product.price)}`;
+        const quantity = document.createElement("div");
+        quantity.className = "quantity";
+        const minus = document.createElement("button");
+        minus.type = "button";
+        minus.setAttribute("aria-label", `Remove one ${product.name}`);
+        minus.textContent = "−";
+        minus.addEventListener("click", () => changeQuantity(item.id, item.size, -1));
+        const amount = document.createElement("span");
+        amount.textContent = item.quantity;
+        const plus = document.createElement("button");
+        plus.type = "button";
+        plus.setAttribute("aria-label", `Add one ${product.name}`);
+        plus.textContent = "+";
+        plus.addEventListener("click", () => changeQuantity(item.id, item.size, 1));
+        quantity.append(minus, amount, plus);
+        detail.append(title, size, quantity);
+        const remove = document.createElement("button");
+        remove.className = "remove-item";
+        remove.type = "button";
+        remove.textContent = "Remove";
+        remove.setAttribute("aria-label", `Remove ${product.name} from bag`);
+        remove.addEventListener("click", () => removeItem(item.id, item.size));
+        row.append(image, detail, remove);
+        cartItems.append(row);
+      });
+    }
+
+    function changeQuantity(id, size, difference) {
+      const item = cart.find(entry => entry.id === id && entry.size === size);
+      if (!item) return;
+      item.quantity += difference;
+      if (item.quantity <= 0) cart = cart.filter(entry => entry !== item);
+      saveCart();
+      renderCart();
+    }
+
+    function removeItem(id, size) {
+      cart = cart.filter(item => item.id !== id || item.size !== size);
+      saveCart();
+      renderCart();
+    }
+
+    function addToCart(id, size) {
+      const existing = cart.find(item => item.id === id && item.size === size);
+      if (existing) existing.quantity += 1;
+      else cart.push({ id, size, quantity: 1 });
+      saveCart();
+      renderCart();
+      toast.textContent = `${products[id].name} added to your bag`;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function setCartOpen(open) {
+      cartPanel.classList.toggle("open", open);
+      cartOverlay.classList.toggle("open", open);
+      cartPanel.setAttribute("aria-hidden", String(!open));
+      document.body.classList.toggle("cart-open", open);
+      if (open) document.getElementById("close-cart").focus();
+      else document.getElementById("open-cart").focus();
+    }
+
+    document.querySelectorAll("[data-add]").forEach(button => {
+      button.addEventListener("click", () => {
+        const card = button.closest(".product-card");
+        addToCart(button.dataset.add, card.querySelector(".size-select").value);
+      });
+    });
+
+    document.querySelectorAll(".filter").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".filter").forEach(filter => filter.setAttribute("aria-pressed", String(filter === button)));
+        document.querySelectorAll(".product-card").forEach(card => {
+          card.hidden = button.dataset.filter !== "all" && card.dataset.category !== button.dataset.filter;
+        });
+      });
+    });
+
+    document.getElementById("open-cart").addEventListener("click", () => setCartOpen(true));
+    document.getElementById("close-cart").addEventListener("click", () => setCartOpen(false));
+    cartOverlay.addEventListener("click", () => setCartOpen(false));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && cartPanel.classList.contains("open")) setCartOpen(false);
+    });
+    document.getElementById("checkout").addEventListener("click", () => {
+      if (cart.length === 0) {
+        cartStatus.textContent = "Add a piece to your bag before arranging an order.";
+        return;
+      }
+      if (!/^\d{8,15}$/.test(WHATSAPP_NUMBER)) {
+        cartStatus.textContent = "Checkout isn't connected yet. Add the shop WhatsApp number in index.html to enable it.";
+        return;
+      }
+      const lines = cart.map(item => `${products[item.id].name} — size ${item.size} × ${item.quantity} (${formatPrice(products[item.id].price * item.quantity)})`);
+      const total = cart.reduce((sum, item) => sum + products[item.id].price * item.quantity, 0);
+      const message = encodeURIComponent(`Hi JEKEMAHN! I'd like to arrange this order:\n${lines.join("\n")}\nSubtotal: ${formatPrice(total)}`);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank", "noopener,noreferrer");
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderCart();
+  </script>
+</body>
+</html>
