@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JEKEMAHN — Drop 01 Lookbook</title>
+  <script src="https://tailwindcss.com"></script>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #FAFAFA; color: #111111; }
+    h1, h2, h3, .display-font { font-family: 'Space Grotesk', sans-serif; }
+  </style>
+</head>
+<body class="antialiased selection:bg-black selection:text-white">
+
+  <!-- Minimal Sticky Header -->
+  <header class="sticky top-0 z-40 bg-[#FAFAFA]/90 backdrop-blur-md border-b border-neutral-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="display-font text-xl font-bold tracking-tight uppercase">JEKEMAHN</a>
+      <nav class="flex items-center gap-6 text-xs font-medium uppercase tracking-widest">
+        <a href="index.html" class="text-neutral-500 hover:text-black transition">Shop Drop</a>
+        <a href="lookbook.html" class="text-black underline underline-offset-4">Lookbook 01</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Editorial Hero -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-12 border-b border-neutral-200">
+    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-blue-700 mb-3">Archive // Drop 01 Visual Index</p>
+    <h1 class="text-4xl sm:text-6xl font-bold uppercase tracking-tight leading-[0.95] max-w-3xl">
+      Built from nothing, Destined for greatness.
+    </h1>
+    <p class="mt-4 text-sm sm:text-base text-neutral-600 max-w-xl">
+      Different by nature, solid by choice, Kool by default. Explore the debut JEKEMAHN capsule—engineered for everyday rotation.
+    </p>
+  </section>
+
+  <!-- Look 01: Ribbed Beanies -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-b border-neutral-200">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-7 overflow-hidden rounded-xl bg-neutral-100 border border-neutral-200">
+        <img src="assets/images/beanie-stack.jpg" alt="JEKEMAHN Ribbed Knit Beanies in 4 Colorways" class="w-full h-[460px] object-cover hover:scale-[1.02] transition duration-500" />
+      </div>
+      <div class="md:col-span-5 space-y-4">
+        <span class="inline-block text-[11px] font-semibold uppercase tracking-widest px-2.5 py-1 bg-neutral-900 text-white rounded">Look 01</span>
+        <h2 class="text-3xl font-bold uppercase tracking-tight">Heavy Ribbed Knit Beanie</h2>
+        <p class="text-xl font-semibold">R110</p>
+        <p class="text-sm text-neutral-600 leading-relaxed">
+          Dense fisherman-rib knit finished with a high-contrast woven JEKEMAHN label. Available in Midnight Black, Taupe Sand, Heather Grey, and Espresso Brown.
+        </p>
+        <div class="pt-2">
+          <a href="index.html#shop" class="inline-flex items-center justify-center px-6 py-3 bg-black text-white text-xs font-semibold uppercase tracking-widest rounded-lg hover:bg-blue-700 transition">
+            Shop Beanies — R110
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Look 02: Graphic Tees -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-b border-neutral-200">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+      <div>
+        <span class="inline-block text-[11px] font-semibold uppercase tracking-widest px-2.5 py-1 bg-violet-700 text-white rounded mb-2">Look 02</span>
+        <h2 class="text-3xl font-bold uppercase tracking-tight">Oversized Statement Tees</h2>
+      </div>
+      <p class="text-lg font-semibold">All Tees — R140</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="group bg-white border border-neutral-200 rounded-xl overflow-hidden">
+        <img src="assets/images/tee-bubble-white.jpg" alt="White Bubble Puff Tee" loading="lazy" class="w-full aspect-square object-cover group-hover:scale-[1.02] transition duration-500" />
+        <div class="p-4 flex items-center justify-between">
+          <div>
+            <h3 class="font-bold text-sm uppercase">Bubble Puff — White</h3>
+            <p class="text-xs text-neutral-500">Sage & Cream Back Print</p>
+          </div>
+          <span class="text-sm font-semibold">R140</span>
+        </div>
+      </div>
+
+      <div class="group bg-white border border-neutral-200 rounded-xl overflow-hidden">
+        <img src="assets/images/tee-bubble-black-purp.jpg" alt="Black Purple Smiley Tee" loading="lazy" class="w-full aspect-square object-cover group-hover:scale-[1.02] transition duration-500" />
+        <div class="p-4 flex items-center justify-between">
+          <div>
+            <h3 class="font-bold text-sm uppercase">Kool Kid Smiley — Black</h3>
+            <p class="text-xs text-neutral-500">Acid Violet Puff Print</p>
+          </div>
+          <span class="text-sm font-semibold">R140</span>
+        </div>
+      </div>
+
+      <div class="group bg-white border border-neutral-200 rounded-xl overflow-hidden">
+        <img src="assets/images/tee-bubble-blue.jpg" alt="Royal Blue Smiley Tee" loading="lazy" class="w-full aspect-square object-cover group-hover:scale-[1.02] transition duration-500" />
+        <div class="p-4 flex items-center justify-between">
+          <div>
+            <h3 class="font-bold text-sm uppercase">Kool Kid Smiley — Cobalt</h3>
+            <p class="text-xs text-neutral-500">Royal Blue / Violet Print</p>
+          </div>
+          <span class="text-sm font-semibold">R140</span>
+        </div>
+      </div>
+
+      <div class="group bg-white border border-neutral-200 rounded-xl overflow-hidden">
+        <img src="assets/images/tee-bubble-black-wht.jpg" alt="Washed Black White Smiley Tee" loading="lazy" class="w-full aspect-square object-cover group-hover:scale-[1.02] transition duration-500" />
+        <div class="p-4 flex items-center justify-between">
+          <div>
+            <h3 class="font-bold text-sm uppercase">Kool Kid Mono — Black</h3>
+            <p class="text-xs text-neutral-500">Crisp White Puff Print</p>
+          </div>
+          <span class="text-sm font-semibold">R140</span>
+        </div>
+      </div>
+
+      <div class="group bg-white border border-neutral-200 rounded-xl overflow-hidden">
+        <img src="assets/images/tee-oval-white.jpg" alt="White Oval Emblem Tee" loading="lazy" class="w-full aspect-square object-cover group-hover:scale-[1.02] transition duration-500" />
+        <div class="p-4 flex items-center justify-between">
+          <div>
+            <h3 class="font-bold text-sm uppercase">Star Orbit — White</h3>
+            <p class="text-xs text-neutral-500">Front Crest + Back Emblem</p>
+          </div>
+          <span class="text-sm font-semibold">R140</span>
+        </div>
+      </div>
+
+      <div class="group bg-white border border-neutral-200 rounded-xl overflow-hidden">
+        <img src="assets/images/tee-oval-black.jpg" alt="Black Oval Emblem Tee" loading="lazy" class="w-full aspect-square object-cover group-hover:scale-[1.02] transition duration-500" />
+        <div class="p-4 flex items-center justify-between">
+          <div>
+            <h3 class="font-bold text-sm uppercase">Star Orbit — Black</h3>
+            <p class="text-xs text-neutral-500">Front Crest + Back Emblem</p>
+          </div>
+          <span class="text-sm font-semibold">R140</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Look 03: Chrome Drip Jotts -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+      <div>
+        <span class="inline-block text-[11px] font-semibold uppercase tracking-widest px-2.5 py-1 bg-red-600 text-white rounded mb-2">Look 03</span>
+        <h2 class="text-3xl font-bold uppercase tracking-tight">Chrome Drip & Motto Jotts</h2>
+      </div>
+      <p class="text-lg font-semibold">All Jotts — R160</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="bg-white border border-neutral-200 rounded-xl overflow-hidden">
+        <img src="assets/images/jotts-black-drip.jpg" alt="Black Chrome Drip Jotts" loading="lazy" class="w-full h-[420px] object-cover hover:scale-[1.02] transition duration-500" />
+        <div class="p-5 flex items-center justify-between">
+          <div>
+            <h3 class="font-bold text-base uppercase">Chrome Drip Jotts — Jet Black</h3>
+            <p class="text-xs text-neutral-500">Heavyweight Fleece · Drawstring Waist</p>
+          </div>
+          <a href="index.html#shop" class="px-4 py-2 bg-black text-white text-xs font-semibold uppercase tracking-wider rounded-lg hover:bg-red-600 transition">R160</a>
+        </div>
+      </div>
+
+      <div class="bg-white border border-neutral-200 rounded-xl overflow-hidden">
+        <img src="assets/images/jotts-grey-peach.jpg" alt="Stone Grey Motto and Peach Drip Jotts" loading="lazy" class="w-full h-[420px] object-cover hover:scale-[1.02] transition duration-500" />
+        <div class="p-5 flex items-center justify-between">
+          <div>
+            <h3 class="font-bold text-base uppercase">Motto Bear (Grey) & Drip (Peach)</h3>
+            <p class="text-xs text-neutral-500">"Built From Nothing, Destined For Greatness"</p>
+          </div>
+          <a href="index.html#shop" class="px-4 py-2 bg-black text-white text-xs font-semibold uppercase tracking-wider rounded-lg hover:bg-red-600 transition">R160</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimal Footer -->
